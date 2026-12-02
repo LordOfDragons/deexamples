@@ -1,0 +1,174 @@
+namespace Example
+
+pin Dragengine.CameraDirectors
+pin Dragengine.Commands
+pin Dragengine.Gui.Events
+pin Dragengine.Scenery
+pin Dragengine.Preloading
+pin Dragengine.Utils
+
+
+/**
+ * Load game world and start game. Used as listener for startLoadGameWorld() calls.
+ * 
+ * If you don't use game application state machines, like "singlePlayer.desm", use this class
+ * as argument for startLoadGameWorld() calls.
+ */
+class StartGame extends WindowGameWorld.Loader
+	/**
+	 * Create load game world instance. Loads "pathWorld" (which is a *.deworld file).
+	 * The resulting GameWorld instance is assigned to "window".
+	 */
+	func new(WindowGameWorld window, String pathWorld) super(window)
+		setPathWorld(pathWorld)
+	end
+	
+	/**
+	 * Loading game world finished. The super class implementation assigns the
+	 * game world to the window. Subclass has to finish setting up the game world
+	 * before it is assigned. Typically this involves creating and spawning the
+	 * player as well as activating a CameraDirector to show the world
+	 */
+	func void onLoadWorldFinished()
+		var ExampleApp app = BaseGameApp.getApp() cast ExampleApp
+		var GameWorld gameWorld = getStubWorld().getGameWorld()
+		
+		// Create player actor using our PlayerActorClass element class.
+		var ElementClass eclass = app.getElementClassList().getNamed("PlayerActor")
+		var UniqueID id = app.getIDGenerator().nextID()
+		var StubElement stub = StubElement.new(eclass, id)
+		
+		// Now the player actor can be created using the stub
+		var PlayerActor player = stub.createElement() cast PlayerActor
+		
+		// The ECBehaviorActorAIAction behavior is configured in the Actor element class
+		// to use BAAFirstPerson as action and BAAIBehaviorTree as AI. this avoids the
+		// need to manually assign action and AI instances on the created element.
+		
+		// Spawn player actor at named spawn point
+		gameWorld.getSpawnPoints().getNamed("player").spawn(gameWorld, player)
+		
+		// Take control of player actor
+		player.getPlayerControllable().takeControl()
+		
+		// Assign camera director attaching the camera to the player controlled actor
+		// at eye level.
+		// 
+		// You can also set camera related parameters. Parameters set to the camera
+		// director will be applied to all cameras the director takes control of so
+		// you do not have to do this by hand all the time.
+		// 
+		// Despite the name the camera director also directs microphone resource
+		var PlayerControlledActorCameraDirector director = PlayerControlledActorCameraDirector.new()
+		
+		// Set the view distance of the camera. Everything beyond the view distance
+		// in meters is not rendered. The graphic module decides how to handle
+		// content beyond the view distance the best way possible
+		director.setViewDistance(250)
+		
+		// Set light adaption parameters. The graphic module automatically adjusts
+		// the scene intensity of the camera depending on the content seen by the
+		// camera. The intensity is adjusted inside the range defined below.
+		// 
+		// The Drag[en]gine uses scaled real-world intensities. These are example
+		// values for light source intensites:
+		// - Moon light of full moon: 0.01
+		// - Candle in a dark room: 0.1
+		// - Living room lit at night: 1
+		// - Bright lit office room: 2-4
+		// - Overcast day light: 10
+		// - Clear sky day light: 20
+		director.setLowestIntensity(1)
+		director.setHighestIntensity(20)
+		
+		// The adaption time indicates how fast the camera adjusts the intensity
+		// to match the scene intensity. The default value is 0.1 which adjusts
+		// very fast. For scenes with outdoor and indoor areas it is better to
+		// use slower adjustment. The human eye can fully adjust to darkness
+		// out of bright daylight between 20-30 minutes. This is a bit much for
+		// game situations so using something like 30-60 seconds is good for
+		// most situations. Lower values can be used to make this faster if required
+		director.setAdaptionTime(20)
+		
+		getWindow().setCameraDirector(director)
+		
+		// Effects can be added to the camera. Typically you will add effects and
+		// disable them. Then you can later on enable them using behaviors. For this
+		// to work store the effects aside so you can find them later on
+		
+		// The overlay effect simply renders an image over the scene
+		/*
+		var EffectOverlayImage effectOverlay = EffectOverlayImage.new()
+		effectOverlay.setImage(Image.new("/content/images/overlay1.webp"))
+		effectOverlay.setTransparency(0.85)
+		getWindow().getCamera().addEffect(effectOverlay)
+		*/
+		
+		// The color matrix effect applies a color matrix to the rendered image
+		/*
+		var EffectColorMatrix effectColor = EffectColorMatrix.new()
+		effectColor.setColorMatrix(ColorMatrix.newSaturation(0) * ColorMatrix.newScaling(1, 0.85, 0.5, 1))
+		getWindow().getCamera().addEffect(effectColor)
+		*/
+		
+		// The distortion image effect allows to distort the image on a large scale
+		// with varying strength and direction for each screen pixel. The image is
+		// typically a normal map indicating with the red and green channel the X
+		// respectively Y distortion. The distortion is a relative value in the
+		// range from -1 (value 0) to 1 (value 255) incidating the offset. This
+		// offset is multiplied by the distortion strength which is also relative
+		// to the screen size. For example if you use a distortion strength of 0.1
+		// then a distortion of 1 offsets by 10% of the screen width/height. The
+		// distortion image is not required to match the screen size.
+		/*
+		var EffectDistortImage effectDistort = EffectDistortImage.new()
+		effectDistort.setImage(Image.new("/content/images/distortion1.webp"))
+		effectDistort.setStrength(0.05, 0.05)
+		getWindow().getCamera().addEffect(effectDistort)
+		*/
+		
+		// Apply filter kernel to each pixel. This example uses a normalized kernel
+		// [1 2 1]
+		// [2 4 2]
+		// [1 2 1]
+		// Normalized kernels conserve image intensity. Denormalized kernels make
+		// images brighter or darker
+		/*
+		var EffectFilterKernel effectKernel = EffectFilterKernel.new()
+		effectKernel.setKernelSize(3, 3)
+		effectKernel.setKernelValue(0, 0, 1.0 / 16.0)
+		effectKernel.setKernelValue(0, 1, 2.0 / 16.0)
+		effectKernel.setKernelValue(0, 2, 1.0 / 16.0)
+		effectKernel.setKernelValue(1, 0, 2.0 / 16.0)
+		effectKernel.setKernelValue(1, 1, 4.0 / 16.0)
+		effectKernel.setKernelValue(1, 2, 2.0 / 16.0)
+		effectKernel.setKernelValue(2, 0, 1.0 / 16.0)
+		effectKernel.setKernelValue(2, 1, 2.0 / 16.0)
+		effectKernel.setKernelValue(2, 2, 1.0 / 16.0)
+		getWindow().getCamera().addEffect(effectKernel)
+		*/
+		
+		// Finish and start running. The binding input processor is activated which
+		// uses bindings to redirect inputs to game commands. An alternative is
+		// activating the desktop input processor for example if you want to
+		// realize a point and click type game.
+		// 
+		// The call to finishLoadGameWorld() has to come last. After this call
+		// the game is running and no loading should interfere anymore
+		super.onLoadWorldFinished()
+		app.setInputProcessorBindings()
+		app.finishLoadGameWorld()
+	end
+	
+	/**
+	 * Loading the game world failed. The super class implementation clears everything
+	 * used for loading game worlds. The subclass implementation has to go back to a
+	 * working state like showing the main menu with an error message box. In this
+	 * example app we simply exit the game.
+	 */
+	func void onLoadWorldFailed()
+		super.onLoadWorldFailed()
+		BaseGameApp.getApp().cancelLoadGameWorld()
+		Engine.quit()
+	end
+end

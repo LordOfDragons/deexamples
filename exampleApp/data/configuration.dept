@@ -17,9 +17,7 @@
 	
 	Set by default to BaseGameApp.DEFAULT_GUITHEME
 	-->
-	<!--
-	<string path='pathDesktopGuiTheme'>/shareddata/guithemes/modern/modern.degt</string>
-	-->
+	<string path='pathDesktopGuiTheme'>/content/ui/main.degt</string>
 	
 	
 	<!--
@@ -28,9 +26,7 @@
 	Default value is <null>. To support internationalization in your game set the
 	property to a valid path. Also set default language property if required.
 	-->
-	<!--
-	<null path='pathLanguagePacks'/>
-	-->
+	<string path='pathLanguagePacks'>/content/langpacks</string>
 	
 	
 	<!--
@@ -39,9 +35,7 @@
 	Default value is "English". If no such language pack is found internationalization
 	is disabled. The language pack name is matched case sensitive.
 	-->
-	<!--
 	<string path='defaultLanguagePackName'>English</string>
-	-->
 	
 	
 	<!--
@@ -66,4 +60,8 @@
 	-->
 	<boolean path='defaultEnableGI'>true</boolean>
 	
+	<!--
+	Set the application state machine to load. This parameter is used by GABehaviorStateMachine.
+	-->
+	<string path='appBehavior/stateMachine/path'>/content/stateMachines/game.desm</string>
 </parameterTree>

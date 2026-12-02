@@ -67,7 +67,7 @@ class ExampleAppSettings
 	/**
 	 * Set language. This function does multiple things. See the comments below.
 	 */
-	public static func void setLanguage(String language)
+	static func void setLanguage(String language)
 		// If the language is the same as before do nothing. Updating translations
 		// all accross the application can be expensive so do this only if necessary
 		if language.equals(pLanguage)
