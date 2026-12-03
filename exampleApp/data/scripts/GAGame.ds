@@ -149,6 +149,15 @@ class GAGame extends DefaultGABehavior implements BaseGameApp.DefaultBindingUpda
 	/** Create application behavior. */
 	func new()
 		prefix = "game."
+		
+		BaseGameApp.getApp().addDefaultBindingUpdater(this)
+		
+		loadSettings()
+		initCollisionFilterMap()
+		addBehaviorFactories()
+		addGWBehaviorFactories()
+		
+		addAppBehaviors()
 	end
 	
 	func void cleanUp()
@@ -156,12 +165,7 @@ class GAGame extends DefaultGABehavior implements BaseGameApp.DefaultBindingUpda
 	end
 	
 	func void initGame()
-		initCollisionFilterMap()
-		loadSettings()
-		addBehaviorFactories()
 		addElementClasses()
-		addGWBehaviorFactories()
-		addAppBehaviors()
 		
 		btsms = GAComposeBTSM.new()
 		btsms.addAllAction(prefix, "set", BTSMASet.new(this))
@@ -252,7 +256,29 @@ class GAGame extends DefaultGABehavior implements BaseGameApp.DefaultBindingUpda
 	 */
 	func void addAppBehaviors()
 		var BaseGameApp app = BaseGameApp.getApp()
-		// app.addBehavior(GAMyOtherBehavior.new())
+		
+		// To use a application state machines, add these behaviors. You can set the state
+		// machine to load before adding the behavior using the configuration value
+		// "appBehavior/stateMachine/path". This can be done with the code below
+		//
+		// app.getConfiguration().setAt("appBehavior/stateMachine/path", "/content/stateMachines/game.desm")
+		//
+		// or by adding this property definition to the configuration file "configuration.dept"
+		//
+		// <string path='appBehavior/stateMachine/path'>/content/stateMachines/game.desm</string>
+		//
+		// The timers behavior adds support for named timers to be used by state machines.
+		//
+		// The flags behaviors adds support for named flags to be used by state machines.
+		// This can be used to remember states besides state machine states as well as other
+		// behaviors to signal and check game states
+		app.addBehavior(GABehaviorStateMachine.new())
+		app.addBehavior(GABehaviorTimers.new())
+		app.addBehavior(GABehaviorFlags.new())
+		
+		// This behavior adds a shout console to the game world window. The shoult console
+		// shows the latest console messages in the top left corner removing them after some time
+		app.addBehavior(GABehaviorShoutConsole.new())
 	end
 	
 	/**

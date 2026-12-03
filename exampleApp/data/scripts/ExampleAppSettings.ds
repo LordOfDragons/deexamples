@@ -22,14 +22,12 @@ class ExampleAppSettings
 	static var String pLanguage = Engine.getUserLocaleLanguage()
 	
 	
-	
 	/**
 	 * Create settings. Since this is a class with static function only this call is
 	 * not required to be present. You can also set it private if you want.
 	 */
 	func new()
 	end
-	
 	
 	
 	/**
@@ -54,7 +52,6 @@ class ExampleAppSettings
 		app.getTranslationManager().setActiveWithIdIfPresent(pLanguage)
 		EngineTranslations.get().setActiveWithIdIfPresent(pLanguage)
 	end
-	
 	
 	
 	/**
@@ -105,10 +102,11 @@ class ExampleAppSettings
 		// globalEventChanged event is send below
 		app.getDesktop().onTranslationChanged()
 		
-		// Send globalEventChanged to the GlobalEvents manager. This allows to notify
-		// all kinds of scripts about language changes without needing to know them
-		// all here. This is an application custom event. You can define it whatever
-		// way fits best your needs
-		app.getGlobalEvents().sendEvent(globalEventChanged)
+		// Send event to application state machines. This can be used to update UI widgets
+		// not reachable through the application desktop as well as canvas based elements.
+		// You can define the event name whatever way fits best your needs.
+		app.forEachBehavior(block GABehaviorStateMachine each
+			each.runEvent("game.languageChanged")
+		end)
 	end
 end
