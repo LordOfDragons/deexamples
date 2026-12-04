@@ -5,6 +5,7 @@ pin Dragengine.Scenery
 pin Dragengine.Utils
 pin Dragengine.BehaviorTreeSystem
 pin Dragengine.Preloading
+pin Dragengine.Gui
 
 
 /**
@@ -36,6 +37,27 @@ class GAGame extends DefaultGABehavior implements BaseGameApp.DefaultBindingUpda
 	class CollisionFilterBit
 		//public static var int pickup = BaseGameApp.CollisionFilterBit.custom
 		//public static var int lookat = BaseGameApp.CollisionFilterBit.custom + 1
+	end
+	
+	/**
+	 * ECBehaviorPlayerLookAtInteractPrompt.Factory implementation. Factory is defined abstract
+	 * since it requires to know what UI element to add to.
+	 */
+	class PlayerLookAtInteractPromptFactory extends ECBehaviorPlayerLookAtInteractPrompt.Factory
+		func new()
+		end
+		
+		func ECBehaviorPlayerLookAtInteractPrompt.PromptControllerFactory createPromptControllerFactory(Dictionary parameters)
+			return PanelInteractPromptController.ControllerFactory.new()
+		end
+		
+		func Container getUiContainer(Dictionary parameters)
+			return BaseGameApp.getApp().getPanelHud().getCenter()
+		end
+		
+		func Object getUiContainerAddSettings(Dictionary parameters)
+			return null
+		end
 	end
 	
 	/**
@@ -223,6 +245,7 @@ class GAGame extends DefaultGABehavior implements BaseGameApp.DefaultBindingUpda
 		factories.add(ECBInteractToggle.Factory.new())
 		factories.add(ECBAICoward.Factory.new())
 		factories.add(ECBShoutSpotClaimed.Factory.new())
+		factories.add(PlayerLookAtInteractPromptFactory.new())
 	end
 	
 	/**
@@ -232,7 +255,6 @@ class GAGame extends DefaultGABehavior implements BaseGameApp.DefaultBindingUpda
 	func void addElementClasses()
 		var BaseGameApp app = BaseGameApp.getApp()
 		var ElementClassList eclist = app.getElementClassList()
-		eclist.add(PlayerActorClass.new())
 		eclist.add(ListenerFactoryExampleClass.new())
 		
 		// Add XML element classes by recursively scanning directory for *.deeclass files.

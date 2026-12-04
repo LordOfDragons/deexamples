@@ -32,7 +32,7 @@
 	<behavior type='ECBehaviorComponent'>
 		<string name='.model'>../box/box.demodel</string>
 		<string name='.rig'>../box/box.derig</string>
-		<string name='.skin'>./customColor.deskin</string>
+		<string name='.skin'>customColor.deskin</string>
 	</behavior>
 	
 	<behavior type='ECBehaviorCollider'/>

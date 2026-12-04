@@ -39,7 +39,7 @@
 	available to the state machine.
 	-->
 	<behavior type='ECBehaviorStateMachine'>
-		<string name='.path'>./colorizer.desm</string>
+		<string name='.path'>colorizer.desm</string>
 	</behavior>
 	
 	<!--

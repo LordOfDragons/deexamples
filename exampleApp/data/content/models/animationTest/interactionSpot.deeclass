@@ -30,9 +30,9 @@
 	it is animated allowing the player to see if the element is in active or inactive state
 	-->
 	<behavior type='ECBehaviorComponent'>
-		<string name='.model'>./at2.demodel</string>
-		<string name='.rig'>./at2.derig</string>
-		<string name='.skin'>./at2.deskin</string>
+		<string name='.model'>at2.demodel</string>
+		<string name='.rig'>at2.derig</string>
+		<string name='.skin'>at2.deskin</string>
 	</behavior>
 	
 	<behavior type='ECBehaviorCollider'/>
@@ -58,7 +58,7 @@
 	animator is not playing. We are going to toggle the playing state as part of the interaction.
 	-->
 	<behavior type='ECBehaviorAnimated'>
-		<string name='.animator'>./at2.deanimator</string>
+		<string name='.animator'>at2.deanimator</string>
 	</behavior>
 	
 	<!--

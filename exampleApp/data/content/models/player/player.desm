@@ -17,35 +17,23 @@
 	<import>player_shared.desm</import>
 	
 	<!--
-	This example state machine is similar to the class PlayerAction but done using
-	BAAStateMachine using this state machine.
+	For actor actions start out by importing one of the pre-made state machines.
+	In this example the first person fps state machine is imported.
 	
-	Using state machines actor actions can be define in a simpler way without needing
-	to write BaseActorAction subclasses. In contrary to scripted actions state machines
-	are based on a composition design instead of a polymorphism design.
-	
-	For actor actions start out by extending one of the pre-made state machines.
-	In this example the first person fps state machine is extended. For this
-	include the "extend" attribute in the "stateMachine" tag with the path of the file
-	"/shareddata/stateMachines/actorAction/firstPerson.desm". You have now a state machine
-	which contains the same states as defined in this file. You can now replace or extend
-	the provided states depending on your needs.
-	
-		<stateMachine>
-			<import>/shareddata/stateMachines/actorAction/firstPerson.desm</import>
-			...
-		</stateMachine>
+	<stateMachine>
+		<import>/shareddata/stateMachines/actorAction/firstPerson.desm</import>
+		...
+	</stateMachine>
 	
 	You can read the "firstPerson.desm" file with all comments on github:
 	https://github.com/LordOfDragons/dragengine/blob/master/src/modules/scripting/dragonscript/data/stateMachines/actorAction/firstPerson.desm
 	
-	If you redefine a state which already exists in the extended state machine your new
-	state replaces the state of the extended state machine. You are now responsible to
-	properly set up the state to make it function properly.
+	States replace existing ones with the same name. To extend them import the state inside the state.
 	
-		<state id='ground'>
-			...
-		</state>
+	<state id='ground'>
+		<import>ground</import>
+		...
+	</state>
 	
 	You can use importing to compose states from other states. This strong feature of the
 	state machine system allows to reuse state definitions to build complex states without

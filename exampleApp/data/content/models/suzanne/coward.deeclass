@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='ISO-8859-1'?>
 <elementClass name='CowardlyActor' class='Actor'>
 	<!--
-	Define element class similar to CowardlyActorClass but using XML.
+	Define cowardly actor element class.
 	
 	See the behavior documentation on the Wiki page for detailed information:
 	https://developer.dragondreams.ch/wiki/doku.php/dragengine:modules:dragonscript:behavior_elements
@@ -45,7 +45,7 @@
 		</action>
 	
 	-->
-	<string name='behaviorTree.path'>/content/behaviors/cowardly.debt</string>
+	<string name='behaviorTree.path'>cowardly.debt</string>
 	
 	<!--
 	The same behavior tree file is used for both the script element class
