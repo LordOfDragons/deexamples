@@ -23,5 +23,8 @@ class ExampleApp extends BaseGameApp
 		// Add our game application behavior. this handles the game at the highest level and
 		// adds all required behaviors
 		addBehavior(GAGame.new())
+		
+		// Add in game menu application behavior. This allows to show the in game menu window.
+		addBehavior(GAInGameMenu.new())
 	end
 end

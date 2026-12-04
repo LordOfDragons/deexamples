@@ -14,6 +14,12 @@
 		<borderSize parameter='normal.padding' all='20'/>
 	</designer>
 	
+	<designer name='Window.MenuBackground' type='Window'>
+		<canvasCreator parameter='normal.canvas' type='Rectangle'>
+			<color parameter='colorFill' r='0' g='0' b='0' a='0.5'/>
+		</canvasCreator>
+	</designer>
+	
 	<!-- Loading window -->
 	<!--<designer name='Panel.WindowLoading' type='Widget'>
 		<canvasCreator parameter='normal.canvas' type='Rectangle'>

@@ -209,6 +209,29 @@
 	-->
 	<state id='singlePlayer.gameRunning'>
 		<transition event='game.singlePlayer.playerQuit' state='singlePlayer.gameExit'/>
+		
+		<!--
+		Open in-game menu. Send by CommandMenu.
+		-->
+		<transition event='game.inGameMenu.show' state='singlePlayer.gameMenu'/>
+	</state>
+	
+	
+	<!--
+	Single player in-game menu
+	-->
+	<state id='singlePlayer.gameMenu'>
+		<enterAction name='inGameMenu.update'>
+			<parameter name='show'/>
+		</enterAction>
+		
+		<transition event='game.inGameMenu.resume' state='singlePlayer.gameRunning'>
+			<action name='inGameMenu.update'>
+				<parameter name='hide'/>
+			</action>
+		</transition>
+		
+		<transition event='game.inGameMenu.quit' state='singlePlayer.gameExit'/>
 	</state>
 	
 	

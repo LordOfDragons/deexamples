@@ -105,12 +105,12 @@ class PlayerAction extends BAAFirstPerson implements BAAInteract
 		// the supported behaviors as argument. BehaviorElement.forEachInstance()
 		// calls blocks only if the visited instance is castable to the block parameter.
 		// This simplifies script code.
-		target.forEachInstance(block BehaviorInteractToggle.Instance interactToggle
+		target.forEachInstance(block ECBInteractToggle.Instance interactToggle
 			// This element supports the toggle interaction. So do it and exit
 			aiAction.setAction(PlayerActionInteractToggle.new(interactToggle))
 		end)
 		
-		target.forEachInstance(block BehaviorChooseColors.Instance chooseCustomColors
+		target.forEachInstance(block ECBChooseColors.Instance chooseCustomColors
 			// This element supports the choose custom colors interaction. So do it and exit
 			aiAction.setAction(PlayerActionCustomColor.new(chooseCustomColors))
 		end)
@@ -123,7 +123,7 @@ class PlayerAction extends BAAFirstPerson implements BAAInteract
 		// behavior has been processed. This kind of solution is required to be
 		// priorized.
 		/*
-		if target.findInstance(block BehaviorInteractToggle.Instance interactToggle
+		if target.findInstance(block ECBInteractToggle.Instance interactToggle
 			// This element supports the toggle interaction. So do it and exit
 			aiAction.setAction(PlayerActionInteractToggle.new(interactToggle))
 			
@@ -133,7 +133,7 @@ class PlayerAction extends BAAFirstPerson implements BAAInteract
 			return
 		end
 		
-		if target.findInstance(block BehaviorChooseColors.Instance chooseCustomColors
+		if target.findInstance(block ECBChooseColors.Instance chooseCustomColors
 			// This element supports the choose custom colors interaction. So do it and exit
 			aiAction.setAction(PlayerActionCustomColor.new(chooseCustomColors))
 			return true

@@ -1,4 +1,4 @@
-namespace Example
+namespace Example.Other
 
 pin Dragengine.CameraDirectors
 pin Dragengine.Commands
@@ -13,6 +13,9 @@ pin Dragengine.Utils
  * 
  * If you don't use game application state machines, like "singlePlayer.desm", use this class
  * as argument for startLoadGameWorld() calls.
+ * 
+ * In this example app, game application state machines are used. Hence this class is not used
+ * and serves as example on how this can be done using the script class approach.
  */
 class StartGame extends WindowGameWorld.Loader
 	/**

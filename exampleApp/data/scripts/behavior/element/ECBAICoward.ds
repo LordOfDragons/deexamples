@@ -23,13 +23,13 @@ pin Dragengine.BehaviorTreeSystem
  * parameters to determine the actual behavior carried out. This reduces the count of
  * actions and conditions and allows to easily extend functionality.
  */
-class BehaviorAICoward extends DefaultECBehavior
+class ECBAICoward extends DefaultECBehavior
 	/**
 	 * Behavior factory.
 	 * 
 	 * Example XML element class:
 	 * \code{.xml}
-	 * <behavior type='BehaviorAICoward'/>
+	 * <behavior type='ECBAICoward'/>
 	 * \endcode
 	 */
 	class Factory implements BehaviorFactory
@@ -37,7 +37,7 @@ class BehaviorAICoward extends DefaultECBehavior
 		end
 		
 		func String factoryId()
-			return "BehaviorAICoward"
+			return "ECBAICoward"
 		end
 		
 		func ECBehavior addBehavior(BehaviorElementClass eclass, String id, Dictionary parameters)
@@ -46,7 +46,7 @@ class BehaviorAICoward extends DefaultECBehavior
 			end
 			
 			// Create behavior
-			var BehaviorAICoward behavior = BehaviorAICoward.new(eclass)
+			var ECBAICoward behavior = ECBAICoward.new(eclass)
 			
 			// Assign behaviors. We can do this also in the constructor but assinging
 			// directly to class variables is cleaner and easier to extend. The
@@ -263,7 +263,7 @@ class BehaviorAICoward extends DefaultECBehavior
 		end
 		
 		
-		var BehaviorAICoward pBehavior
+		var ECBAICoward pBehavior
 		
 		/** Actor mover behavior instance. */
 		public var ECBehaviorActorMover.Instance actorMover
@@ -293,7 +293,7 @@ class BehaviorAICoward extends DefaultECBehavior
 		/**
 		 * Create instance.
 		 */
-		func new(BehaviorAICoward behavior, BehaviorElement element) super(element)
+		func new(ECBAICoward behavior, BehaviorElement element) super(element)
 			pBehavior = behavior
 			
 			// Store behavior instances we use later on. We can do this in the constructor
@@ -307,7 +307,7 @@ class BehaviorAICoward extends DefaultECBehavior
 		
 		/**
 		 * Overrides DefaultECBehaviorInstance.dispose(). As with
-		 * BehaviorAICoward.dispose() this is used to avoid leaking.
+		 * ECBAICoward.dispose() this is used to avoid leaking.
 		 */
 		func void dispose()
 			actorMover = null
@@ -382,14 +382,17 @@ class BehaviorAICoward extends DefaultECBehavior
 				footSteps.clearActiveConfiguration()
 				
 			elif actorMover.getSpeed() > playerInputMove.getSpeedWalk() * 1.1
-				footSteps.setActiveConfigurationWithID(CowardlyActorClass.FOOTSTEPS_RUN, true)
+				footSteps.setActiveConfigurationWithID(ECBAICoward.FOOTSTEPS_RUN, true)
 				
 			else
-				footSteps.setActiveConfigurationWithID(CowardlyActorClass.FOOTSTEPS_WALK, true)
+				footSteps.setActiveConfigurationWithID(ECBAICoward.FOOTSTEPS_WALK, true)
 			end
 		end
 	end
 	
+	
+	public static var String FOOTSTEPS_WALK = "walk"
+	public static var String FOOTSTEPS_RUN = "run"
 	
 	public var ECBehaviorBehaviorTree behaviorTree
 	public var ECBehaviorParameterTable parameterTable

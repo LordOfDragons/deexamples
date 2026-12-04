@@ -1,12 +1,39 @@
 <?xml version='1.0' encoding='ISO-8859-1'?>
-<elementClass name='ExtendedCustomColor' class='GenericBehaviorElement'>
+<elementClass name='CustomColorExample' class='GenericBehaviorElement'>
 	<!--
-	Example element class creating a similar element class as CustomColorExampleClass
-	but using GenericBehaviorElement as base class and adding behaviors in XML.
-	Furthermore some additional behaviors are added to show the flexibility of this approach.
+	Custom color example element class.
 	
-	See the behavior documentation on the Wiki page for detailed information:
-	https://developer.dragondreams.ch/wiki/doku.php/dragengine:modules:dragonscript:behavior_elements
+	This element class uses ECBehaviorCustomColor and ECBehaviorRenderableCustomColor
+	to allow the player to choose custom colors on a box.
+	
+	Custom colors are typically used in games to allow the player to customize his
+	player actor. ECBehaviorRenderableCustomColor allows to use any number of custom
+	colors without needing to deal with shaders or packing masks into image channels.
+	
+	This example uses 5 custom colors. The skin of the element contains a single
+	texture with a rendeable "color" texture property. The renderable canvas defines
+	as background color to use. The custom colors are applied on top of this base
+	color to produce the final "color" texture property.
+	
+	You might be tempted to use "color.tint" as renderable but this is not going to
+	Work. "color.tint" is a single color texture property which tints the entire
+	image. Instead you fully define the "color" texture property leaving "color.tint"
+	for what it is supposed to do.
+	
+	Each custom color has a mask image named "color1.png" to "color5.png". Each custom
+	color colorized the masked portion of the image.
+	
+	An alternate version can be used with each custom color affecting an individual
+	texture in the skin. This way no mask image is required. To use this version you
+	have to assign an individual renderable to each texture, one for each custom color.
+	Multi-texture solutions are faster and require less GPU memory since no texture
+	has to be rendered in memory.
+	
+	To change the custom colors use the element. A simple dialog shows which contains
+	the colors the player can change.
+	
+	Using
+	See https://youtu.be/Gte74Jte8A0 for an example video of this class in action.
 	-->
 	
 	<!--
@@ -15,9 +42,9 @@
 	to group the behavior and it's parameters to improve the readability.
 	-->
 	<behavior type='ECBehaviorComponent'>
-		<string name='.model'>/content/models/box/box.demodel</string>
-		<string name='.rig'>/content/models/box/box.derig</string>
-		<string name='.skin'>customColor.deskin</string>
+		<string name='.model'>../box/box.demodel</string>
+		<string name='.rig'>../box/box.derig</string>
+		<string name='.skin'>./customColor.deskin</string>
 	</behavior>
 	
 	<!--
@@ -176,7 +203,7 @@
 	by the Drag[en]gine. Another typical prefix is "ECB". This prefix can be used to avoid
 	confusion with game world behaviors which use prefix "GWBehavior".
 	-->
-	<behavior type='BehaviorChooseColors'>
+	<behavior type='ECBChooseColors'>
 		<vector name='.interactionSpot.position' x='0' y='0' z='3'/>
 		<vector name='.interactionSpot.lookAt' x='0.5' y='1' z='1'/>
 	</behavior>

@@ -14,7 +14,7 @@
 	
 	For more complex games though it is usually easier to create a behavior which manages
 	the footstep configuration switching itself. This can be done either regularly during
-	thinking or by listening to events. The BehaviorAICoward behavior is an example of this.
+	thinking or by listening to events. The ECBAICoward behavior is an example of this.
 	
 	If you want to use a material system to alter the foot step sounds remove all sounds
 	from the configurations and create a behavior which listens to ECBehaviorFootSteps

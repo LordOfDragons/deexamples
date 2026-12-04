@@ -1,0 +1,336 @@
+namespace Example
+
+pin Dragengine.Gui.Events
+pin Dragengine.Gui.Layouts
+pin Dragengine.StateMachineSystem
+pin Dragengine.Utils
+pin Dragengine.BehaviorTreeSystem
+
+
+/**
+ * In game menu application behavior.
+ * 
+ * This behavior allows managing an in game menu window using application state machines
+ * as well as sending events to them.
+ * 
+ * Application behavior actions and conditions have the prefix "inGameMenu.".
+ */
+class GAInGameMenu extends DefaultGABehavior
+	/**
+	 * Menu window.
+	 */
+	class WindowMenu extends Window
+		/**
+		 * Action listener for the showing settings window.
+		 * 
+		 * Drag[en]gine provides \ref WindowSettings to simplify creating settings windows.
+		 * Basically this is a sheets driven window allowing for custom setting sheets to be added
+		 * in addition to game engine related sheets. This avoids the need to create setting
+		 * sheets for things like graphics settings.
+		 */
+		class ActionSettings implements ActionListener
+			/**
+			 * Sheet for editing key bindings.
+			 * 
+			 * \ref WSSEditBindings takes care of providing the UI and editing logic. This class
+			 * is only required to define which bindings the user can edit.
+			 */
+			class SheetEditBindings extends WSSEditBindings
+				func new()
+				end
+				
+				protected func void addCommands(EditBindingsPanel editBindings)
+					super.addCommands(editBindings)
+					
+					// Add our own commands. For each command add a widget to handle the binding.
+					// The EditBindingsPanel provides two widgets: one for button input and one
+					// for axis input. You can do this manually but it is easier to add them
+					// using helper methods. Collect all widgets into to a list and then add
+					// them all in one call to the model
+					var Array list = Array.new()
+					modelAddButton(list, "showMenu")
+					editBindings.getModel().addAll(list)
+				end
+			end
+			
+			public var WindowMenu window
+			
+			func new(WindowMenu window)
+				this.window = window
+			end
+			
+			func void onAction(ActionEvent event)
+				// Create settings window. You can use a convenience class for 
+				// Set the size to 800 times 600. Alternatively this can be set to something like
+				// 80% of the screen size
+				var Point size = BaseGameApp.getApp().getDesktop().getSize() * 8 / 10
+				
+				var WindowSettings windowSettings = WindowSettings.new(size)
+				
+				// Add sheets
+				windowSettings.addSheet(WSSExampleApp.new())
+				windowSettings.addSheet(SheetEditBindings.new())
+				windowSettings.addSheet(WSSModuleParameters.new())
+				
+				// Display centered as modal window blocking this window
+				windowSettings.show(window, false, WindowModal.Placement.desktop)
+			end
+		end
+		
+		
+		/** Resume button. */
+		public var Button buttonResume
+		
+		
+		/** Create window. */
+		func new() super(0, 0, 200, 300)
+			runWhileBlockingLayout(block
+				// Set some window parameters
+				setCanMaximize(false)
+				setCanMinimize(false)
+				setCanReorder(false)
+				setCanClose(false)
+				setTitle("@UI.WindowMenu.Title")
+				
+				// By assigning a designer selector you can style the window using
+				// "/content/ui/main.guitheme files". Without setting a custom designer
+				// name the default window designer will be used.
+				//
+				// By using a "." in the selector name you can support fallback designers
+				// to be used. In this example first the designer named "Window.Menu" is
+				// looked up. If not found "Window" is tried. If this one is also not
+				// found no designer is used.
+				setDesignerSelector("Window.Menu")
+				
+				// Create the content. In this example some buttons are used to return
+				// to the game, change settings or exit the game
+				setLayout(BoxLayout.new(LayoutAxis.y, 5))
+				
+				// \ref GABehaviorStateMachine.ActionRunEvent is a simple \ref ActionListener
+				// implementation sending an event to all application state machines.
+				// If you want to also use behavior listeners, you have to create an custom
+				// implementation of \ref ActionListener doing so. In general though button
+				// actions like those here are best send to state machines instead of script
+				// listeners to take advantage of the state machine architecture.
+				buttonResume = Button.new("@UI.WindowMenu.Resume", GABehaviorStateMachine.ActionRunEvent.new("game.inGameMenu.resume"))
+				buttonResume.setDesignerSelector("Button.WindowMenu.Resume")
+				addWidget(buttonResume)
+				
+				var Button button = Button.new("@UI.WindowMenu.Settings", ActionSettings.new(this))
+				button.setDesignerSelector("Button.WindowMenu.Settings")
+				addWidget(button)
+				
+				button = Button.new("@UI.WindowMenu.Quit", GABehaviorStateMachine.ActionRunEvent.new("game.inGameMenu.quit"))
+				button.setDesignerSelector("Button.WindowMenu.Quit")
+				addWidget(button)
+			end)
+		end
+	end
+	
+	/**
+	 * BTSM action "inGameMenu.set".
+	 * 
+	 * Example usage:
+	 * \code{.xml}
+	 * <action name='inGameMenu.set'>
+	 *   <parameter name='property1' value='1.5'/>
+	 * </action>
+	 * \endcode
+	 */
+	private class BTSMASet extends BTSMActionCondition
+		var GAInGameMenu pInstance
+		
+		func new(GAInGameMenu instance)
+			pInstance = instance
+		end
+		
+		func BTResult runActionShared(Object context, Dictionary parameters)
+			var Object value
+			/*
+			value = parameters.getAt("property1", null)
+			if value != null
+				
+			end
+			*/
+			return BTResult.success
+		end
+	end
+	
+	/**
+	 * BTSM action "inGameMenu.update".
+	 * 
+	 * Example usage:
+	 * \code{.xml}
+	 * <action name='inGameMenu.update'>
+	 *   <parameter name='show'/>
+	 * </action>
+	 * \endcode
+	 */
+	private class BTSMAUpdate extends BTSMActionCondition
+		var GAInGameMenu pInstance
+		
+		func new(GAInGameMenu instance)
+			pInstance = instance
+		end
+		
+		func BTResult runActionShared(Object context, Dictionary parameters)
+			if parameters.has("show")
+				pInstance.showWindow()
+				
+			elif parameters.has("hide")
+				pInstance.hideWindow()
+			end
+			
+			return BTResult.success
+		end
+	end
+	
+	/**
+	 * BTSM condition "inGameMenu.check".
+	 * 
+	 * Can be used as condition to check application behavior state.
+	 * Example usage in a behavior tree:
+	 * \code{.xml}
+	 * <action name='inGameMenu.update'>
+	 *   <condition>inGameMenu.check</condition>
+	 *   <parameter name='inGameMenu.enabled' value='true'/>
+	 * 
+	 *   <!-- These parameters are for the update action -->
+	 *   <parameter name='doThis' value='data'/>
+	 * </action>
+	 * \endcode
+	 */
+	private class BTSMACheck extends BTSMCondition
+		var GAInGameMenu pInstance
+		
+		func new(GAInGameMenu instance) super("inGameMenu.")
+			pInstance = instance
+		end
+		
+		func bool evaluateConditionShared(String prefix, Object context, Dictionary parameters)
+			var bool result = true
+			var Object value
+			
+			// Check if the window is visible
+			value = parameters.getAt(prefix + "visible", null)
+			if value != null
+				result &= value.equals("true")
+			end
+			
+			return result
+		end
+	end
+	
+	
+	/** Prefix for state machine actions, conditions and parameters. */
+	public var String prefix
+	
+	/** BTSM helper for managing state machines. */
+	public var GAComposeBTSM btsms
+	
+	/** The actual window. */
+	public var WindowMenu window
+	
+	/** Background window. */
+	public var Window windowBackground
+	
+	/** Create application behavior. */
+	func new()
+		prefix = "inGameMenu."
+	end
+	
+	func void cleanUp()
+		btsms = null
+		if windowBackground != null
+			windowBackground.safeDispose()
+			windowBackground = null
+		end
+		if window != null
+			window.safeDispose()
+			window = null
+		end
+	end
+	
+	func void initGame()
+		btsms = GAComposeBTSM.new()
+		btsms.addAllAction(prefix, "set", BTSMASet.new(this))
+		btsms.addAllAction(prefix, "update", BTSMAUpdate.new(this))
+		btsms.addAllCondition(prefix, "check", BTSMACheck.new(this))
+		
+		// Window is not created here since games typically have intro sequences like logos
+		// or an intro video. Use the state machine action "inGameMenu.update" to create
+		// the window at the appropriate time.
+	end
+	
+	
+	/**
+	 * Show window.
+	 */
+	func void showWindow()
+		// When using an in-game menu like this, the window game world usually has a null mouse
+		// pointer factory assigned. While playing the mouse pointer is thus not visible. When the
+		// in-game menu is opened then the mouse pointer is only visible while the mouse is inside
+		// the main menu. To prevent this from happening there are two possible solutions.
+		//
+		// You can disable the window game world to make it not affect the mouse pointer.
+		//
+		// Or you can add a transparent background window which uses the default mouse pointer
+		// whenever the mouse pointer leaves the in-game menu.
+		//
+		// Using a background window is the preferred solution, since this is less likely to break
+		// if the configuration of windows changes. It also has the adventage of allowing to
+		// style the background using gui themes to add overlay effects like borders or
+		// translucent image over the game world window.
+		
+		var BaseGameApp app = BaseGameApp.getApp()
+		var Desktop desktop = app.getDesktop()
+		
+		if windowBackground == null
+			windowBackground = Window.new(Point.new(), desktop.getContainerSize())
+			windowBackground.runWhileBlockingLayout(block
+				windowBackground.setCanMaximize(true)
+				windowBackground.setCanMinimize(false)
+				windowBackground.setCanReorder(false)
+				windowBackground.setCanClose(false)
+				windowBackground.setWindowState(Window.WindowState.maximized)
+				windowBackground.setDesignerSelector("Window.MenuBackground")
+			end)
+			desktop.addWindow(windowBackground)
+		end
+		
+		if window == null
+			window = WindowMenu.new()
+			desktop.addWindow(window)
+		end
+		
+		windowBackground.setVisible(true)
+		window.setVisible(true)
+		window.centerWindow()
+		
+		window.buttonResume.grabFocus()
+		desktop.warpCenterMouseIn(window.buttonResume)
+		
+		app.setInputProcessorDesktop()
+	end
+	
+	/**
+	 * Hide window.
+	 */
+	func void hideWindow()
+		if window == null
+			return
+		end
+		
+		window.setVisible(false)
+		windowBackground.setVisible(false)
+		BaseGameApp.getApp().setInputProcessorBindings()
+	end
+	
+	
+	/** Get main menu application behavior or null if absent. */
+	static func GAInGameMenu getBehaviorInApp()
+		return BaseGameApp.getApp().findBehavior(block GAInGameMenu each
+			return true
+		end) cast GAInGameMenu
+	end
+end

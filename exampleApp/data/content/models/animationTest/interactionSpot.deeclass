@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='ISO-8859-1'?>
+<elementClass name='InteractionSpotExample' class='GenericBehaviorElement'>
+	<!--
+	Interaction spot example element class.
+	
+	This element class uses ECBehaviorInteractSpot behavior to tell the player actor
+	where it has to be positioned to interact with this element.
+	
+	Interaction spots solve typical problems with player or other actors interacting
+	with elements.
+	
+	To interact with the element actors have to claim the spot first. This is done
+	by actors using ECBehaviorOccupier behavior. Only one ECBehaviorOccupier can
+	claim an ECBehaviorInteractSpot at any time. This ensures multiple actors can
+	not try to use the same element colliding with each other.
+	
+	Both behaviors support listeners to track if an ECBehaviorOccupier is currently
+	occupying an ECBehaviorInteractSpot. Both behaviors notify listeners if an actor
+	claims or releases the spot.
+	
+	As an example this class adds a listener which shouts to the console if an actor
+	claims and releases the interaction spot.
+	
+	Using
+	See https://youtu.be/XEGm5uL2zyc for an example video of this class in action.
+	-->
+	
+	<!--
+	For this example we use one of the animated texture models and skins. We use this skin since
+	it is animated allowing the player to see if the element is in active or inactive state
+	-->
+	<behavior type='ECBehaviorComponent'>
+		<string name='.model'>./at2.demodel</string>
+		<string name='.rig'>./at2.derig</string>
+		<string name='.skin'>./at2.deskin</string>
+	</behavior>
+	
+	<behavior type='ECBehaviorCollider'/>
+	
+	<!--
+	Add navigation blocker to make actors move around. The shape consists of a single box
+	penetrating the ground which is roughly 0.3m larger than the outer model surface.
+	0.3m is the default radius used by BaseActor.
+	
+	There is also a second way to avoid actors moving into objects and this is the avoid-actor
+	behavior. You should use one or the other but not both at the same time. Navigation blocker
+	is well suited for stationary objects since it alters the navigation space touched by it.
+	Avoid-actor on the other hand does not alter the navigation space it touches but adds a
+	dynamic box actors can avoid while moving. This is suitable for non-stationary objects.
+	Both use ShapeList so the same code as above applies just with a different behavior.
+	-->
+	<behavior type='ECBehaviorNavigationBlocker'>
+		<string name='.shape'>box:position,0,0.3,-0.05:extends,0.8,0.5,0.5</string>
+	</behavior>
+	
+	<!--
+	Add ECBehaviorAnimated. We adjust here the parameters to use our animator. By default the
+	animator is not playing. We are going to toggle the playing state as part of the interaction.
+	-->
+	<behavior type='ECBehaviorAnimated'>
+		<string name='.animator'>./at2.deanimator</string>
+	</behavior>
+	
+	<!--
+	Add interaction behavior. This is used by behavior trees and state machines to figure out
+	what interactions an element supports
+	-->
+	<behavior type='ECBehaviorInteraction'/>
+	
+	<!--
+	Add our interaction behavior. This is detected by the player to apply the interaction.
+	-->
+	<behavior type='ECBInteractToggle'>
+		<!--
+		ECBInteractToggle adds an ECBehaviorInteractionSpot with the id 'interactToggle'
+		and the prefix 'interactToggle.interactionSpot.'. To set the properties inside the
+		behavior just string the 'interactToggle' from the prefix.
+		-->
+		<vector name='.interactionSpot.position' x='0' y='0' z='0.8'/>
+		<vector name='.interactionSpot.lookAt' x='0' y='1.4' z='0.2'/>
+	</behavior>
+	
+	<!--
+	Add ECBShoutSpotClaimed behavior to visualize grabbing the spot. We want to link the the
+	interaction spot added by ECBInteractToggle. This has the id 'interactToggle'.
+	-->
+	<behavior type='ECBShoutSpotClaimed'>
+		<string name='interactionSpot'>interactToggle</string>
+	</behavior>
+</elementClass>

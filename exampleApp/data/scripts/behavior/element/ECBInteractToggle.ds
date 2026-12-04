@@ -19,9 +19,9 @@ pin Dragengine.Scenery
  * There are various ways how behaviors can be created. In particular they can be
  * nested if done properly. A typical example of nesting is the use of
  * ECBehaviorInteractPrompt. You can add the prompt behavior to the class you add
- * BehaviorInteractToggle to but all BehaviorInteractToggle use such a prompt.
- * It is better to make BehaviorInteractToggle add the ECBehaviorInteractPrompt.
- * This way when you add BehaviorInteractToggle to an element class all the necessary
+ * ECBInteractToggle to but all ECBInteractToggle use such a prompt.
+ * It is better to make ECBInteractToggle add the ECBehaviorInteractPrompt.
+ * This way when you add ECBInteractToggle to an element class all the necessary
  * sub behaviors required to do the behavior are added automatically.
  * 
  * In general the following rules for sub behaviors are recommended:
@@ -45,13 +45,13 @@ pin Dragengine.Scenery
  * due to the way subclassing is represented. By using the second solution you are
  * safe against such problems but it needs a little bit more care to do right.
  */
-class BehaviorInteractToggle extends DefaultECBehavior
+class ECBInteractToggle extends DefaultECBehavior
 	/**
 	 * Behavior factory.
 	 * 
 	 * Example XML element class:
 	 * \code{.xml}
-	 * <behavior type='BehaviorChooseColors'/>
+	 * <behavior type='ECBInteractToggle'/>
 	 * \endcode
 	 */
 	class Factory implements BehaviorFactory
@@ -59,14 +59,14 @@ class BehaviorInteractToggle extends DefaultECBehavior
 		end
 		
 		func String factoryId()
-			return "BehaviorInteractToggle"
+			return "ECBInteractToggle"
 		end
 		
 		func ECBehavior addBehavior(BehaviorElementClass eclass, String id, Dictionary parameters)
 			if not id.empty()
 				throw EInvalidParam.new("id is not empty string")
 			end
-			var BehaviorInteractToggle behavior = BehaviorInteractToggle.new(\
+			var ECBInteractToggle behavior = ECBInteractToggle.new(\
 				eclass, eclass.sharedFactoryHelper.defaultAnimated(eclass, parameters),\
 				ECBehaviorInteraction.getBehaviorIn(eclass))
 			
@@ -107,7 +107,7 @@ class BehaviorInteractToggle extends DefaultECBehavior
 		/**
 		 * Create instance. The behavior is used to look up and store required instances
 		 */
-		public func new(BehaviorInteractToggle behavior, BehaviorElement element) super(element)
+		public func new(ECBInteractToggle behavior, BehaviorElement element) super(element)
 			// Look up the instance and store it. Using instance() is fast
 			animated = behavior.animated.instance(element)
 			interactionSpot = behavior.interactionSpot.instance(element)
@@ -119,7 +119,7 @@ class BehaviorInteractToggle extends DefaultECBehavior
 		
 		/**
 		 * Overrides DefaultECBehaviorInstance.dispose(). As with
-		 * BehaviorInteractToggle.dispose() this is used to avoid leaking.
+		 * ECBInteractToggle.dispose() this is used to avoid leaking.
 		 */
 		public func void dispose()
 			animated = null
@@ -160,7 +160,7 @@ class BehaviorInteractToggle extends DefaultECBehavior
 		// class using this behavior sets the parameters to match the model used.
 		// The behavior identifier is "interactToggle" and the element class properties
 		// have the prefix "interactToggle.interactionSpot."
-		interactionSpot = ECBehaviorInteractionSpot.new(eclass, "interactToggle", "interactToggle.interactionSpot")
+		interactionSpot = ECBehaviorInteractionSpot.new(eclass, "interactToggle", "interactToggle.interactionSpot.")
 		interactionSpot.getPosition().setVector(Vector.new(0, 0, 0.5))
 		interactionSpot.getOrientation().setVector(Vector.new(0, 180, 0))
 		interactionSpot.getLookAt().setVector(Vector.new(0, 1.6, 0))

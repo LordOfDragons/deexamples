@@ -154,6 +154,7 @@ class GAGame extends DefaultGABehavior implements BaseGameApp.DefaultBindingUpda
 		
 		loadSettings()
 		initCollisionFilterMap()
+		addCommands()
 		addBehaviorFactories()
 		addGWBehaviorFactories()
 		
@@ -204,15 +205,24 @@ class GAGame extends DefaultGABehavior implements BaseGameApp.DefaultBindingUpda
 	end
 	
 	/**
+	 * Add game specific commands to the command manager.
+	 */
+	func void addCommands()
+		var CommandManager manager = BaseGameApp.getApp().getCommandManager()
+		manager.add(CommandMenu.new())
+	end
+	
+	/**
 	 * Add game specific behavior factories to the behavior factory list.
 	 * This avoids implementing \ref BaseGameApp#createAndAddBehaviorFactories() or
 	 * \ref BaseGameApp#createAndAddAttachableBehaviorFactories().
 	 */
 	func void addBehaviorFactories()
 		var BehaviorFactoryList factories = BaseGameApp.getApp().getBehaviorFactories()
-		factories.add(BehaviorChooseColors.Factory.new())
-		factories.add(BehaviorInteractToggle.Factory.new())
-		factories.add(BehaviorAICoward.Factory.new())
+		factories.add(ECBChooseColors.Factory.new())
+		factories.add(ECBInteractToggle.Factory.new())
+		factories.add(ECBAICoward.Factory.new())
+		factories.add(ECBShoutSpotClaimed.Factory.new())
 	end
 	
 	/**
@@ -223,11 +233,7 @@ class GAGame extends DefaultGABehavior implements BaseGameApp.DefaultBindingUpda
 		var BaseGameApp app = BaseGameApp.getApp()
 		var ElementClassList eclist = app.getElementClassList()
 		eclist.add(PlayerActorClass.new())
-		eclist.add(CowardlyActorClass.new())
 		eclist.add(ListenerFactoryExampleClass.new())
-		eclist.add(StateMachineExampleClass.new())
-		eclist.add(InteractionSpotExampleClass.new())
-		eclist.add(CustomColorExampleClass.new())
 		
 		// Add XML element classes by recursively scanning directory for *.deeclass files.
 		// These require scripted element classes as parent classes. Using *.deeclass
@@ -290,9 +296,9 @@ class GAGame extends DefaultGABehavior implements BaseGameApp.DefaultBindingUpda
 		// Assign the escape keyboard key to the game menu command. For this use an
 		// InputEventKey constant and the name of the command.
 		// 
-		// As a little side note. The super class assigns two keys to the quit game
-		// command: Escape and Q. Hence by assigning Escape to our show game menu
-		// command the Q key will still immediately quit the game
+		// As a little side note. The super class assigns two keys to the quit game command:
+		// Escape and Q. Hence by assigning Escape to our show game menu command the Q key will
+		// still immediately quit the game.
 		helper.keyboardBindKeyCode(InputEventKey.escape, "showMenu")
 	end
 	

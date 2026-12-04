@@ -9,13 +9,13 @@ pin Dragengine.Scenery
  * Example behavior for allowing player to interact with an element to change custom
  * colors. Provides an interaction zone for the player actor to move to.
  */
-class BehaviorChooseColors extends DefaultECBehavior
+class ECBChooseColors extends DefaultECBehavior
 	/**
 	 * Behavior factory.
 	 * 
 	 * Example XML element class:
 	 * \code{.xml}
-	 * <behavior type='BehaviorChooseColors'/>
+	 * <behavior type='ECBChooseColors'/>
 	 * \endcode
 	 */
 	class Factory implements BehaviorFactory
@@ -23,7 +23,7 @@ class BehaviorChooseColors extends DefaultECBehavior
 		end
 		
 		func String factoryId()
-			return "BehaviorChooseColors"
+			return "ECBChooseColors"
 		end
 		
 		func ECBehavior addBehavior(BehaviorElementClass eclass, String id, Dictionary parameters)
@@ -31,7 +31,7 @@ class BehaviorChooseColors extends DefaultECBehavior
 				throw EInvalidParam.new("id is not empty string")
 			end
 			
-			var BehaviorChooseColors behavior = BehaviorChooseColors.new(eclass,\
+			var ECBChooseColors behavior = ECBChooseColors.new(eclass,\
 				ECBehaviorInteraction.getBehaviorIn(eclass))
 			
 			eclass.sharedFactoryHelper.setPropertiesFromParameters(eclass, parameters, "chooseColors")
@@ -103,7 +103,7 @@ class BehaviorChooseColors extends DefaultECBehavior
 		/**
 		 * Create instance. The behavior is used to look up and store required instances
 		 */
-		func new(BehaviorChooseColors behavior, BehaviorElement element) super(element)
+		func new(ECBChooseColors behavior, BehaviorElement element) super(element)
 			// Look up the instance and store it. Using instance() is fast
 			interactionSpot = behavior.interactionSpot.instance(element)
 			
@@ -120,7 +120,7 @@ class BehaviorChooseColors extends DefaultECBehavior
 		 
 		/**
 		 * Overrides DefaultECBehaviorInstance.dispose(). As with
-		 * BehaviorChooseColors.dispose() this is used to avoid leaking.
+		 * ECBChooseColors.dispose() this is used to avoid leaking.
 		 */
 		func void dispose()
 			customColors = null

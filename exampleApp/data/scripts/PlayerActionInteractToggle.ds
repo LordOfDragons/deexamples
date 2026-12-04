@@ -7,7 +7,7 @@ pin Dragengine.Utils
 
 
 /**
- * \brief Action for PlayerActor interacting with BehaviorInteractToggle.
+ * \brief Action for PlayerActor interacting with ECBInteractToggle.
  * 
  * Uses the BAAFirstPerson as base class. This provides basic handling suitable for first
  * person type 3D games.
@@ -54,14 +54,14 @@ class PlayerActionInteractToggle extends BAAFirstPerson
 	
 	public var ECBehaviorAlignActor.Instance alignActor
 	public var ECBehaviorOccupier.Instance occupier
-	public var BehaviorInteractToggle.Instance interactToggle
+	public var ECBInteractToggle.Instance interactToggle
 	public var State state
 	
 	
 	/**
-	 * \brief Create Action operating BehaviorInteractToggle.
+	 * \brief Create Action operating ECBInteractToggle.
 	 */
-	public func new(BehaviorInteractToggle.Instance interactToggle)
+	public func new(ECBInteractToggle.Instance interactToggle)
 		this.interactToggle = interactToggle
 	end
 	

@@ -71,11 +71,9 @@ class WSSExampleApp extends DefaultWindowSettingsSheet
 	end
 	
 	
-	
 	var Panel pPanelSettings
 	var DefaultListModel pModelLanguage
 	var String pRestoreLanguage
-	
 	
 	
 	/**

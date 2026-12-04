@@ -1,0 +1,75 @@
+namespace Example
+pin Dragengine.Scenery
+
+
+/**
+ * Shouts to console if an ECBehaviorInteractionSpot is grabbed and by which element.
+ */
+class ECBShoutSpotClaimed extends DefaultECBehavior
+	/**
+	 * Behavior factory.
+	 * 
+	 * Example XML element class:
+	 * \code{.xml}
+	 * <behavior type='ECBShoutSpotClaimed'/>
+	 *   <string name='interactionSpot'>id</string>
+	 * </behavior>
+	 * \endcode
+	 */
+	class Factory extends DefaultBehaviorFactory
+		func new() super("ECBShoutSpotClaimed")
+		end
+		
+		func ECBehavior addBehavior(BehaviorElementClass eclass, String id, Dictionary parameters)
+			var ECBShoutSpotClaimed behavior = ECBShoutSpotClaimed.new(eclass,\
+				ECBehaviorInteractionSpot.getBehaviorIn(eclass, parameters.getAt("interactionSpot", "") cast String), id)
+			getHelper().setPropertiesFromParameters(eclass, parameters, "shoutSpotClaimed", id)
+			return behavior
+		end
+	end
+	
+	
+	/** Element class behavior instance. */
+	class Instance extends DefaultECBehaviorInstance
+		class GrabListener extends ECBehaviorInteractionSpot.DefaultListener
+			func new()
+			end
+			
+			func void spotClaimed(ECBehaviorInteractionSpot.Instance instance, ECBehaviorOccupier.Instance occupier)
+				BaseGameApp.getApp().getConsole().addMessage(occupier.getElement().getClass().getClassname() + " claimed spot")
+			end
+			
+			func void spotReleased(ECBehaviorInteractionSpot.Instance instance, ECBehaviorOccupier.Instance occupier)
+				BaseGameApp.getApp().getConsole().addMessage(occupier.getElement().getClass().getClassname() + " released spot")
+			end
+		end
+		
+		
+		func new(ECBShoutSpotClaimed ecbehavior, BehaviorElement element) super(element)
+			ecbehavior.interactionSpot.instance(element).addListener(GrabListener.new())
+		end
+	end
+	
+	
+	/** Interaction spot behavior. */
+	public var ECBehaviorInteractionSpot interactionSpot
+	
+	
+	/** Create element class behavior with empty identifier. */
+	func new(BehaviorElementClass eclass, ECBehaviorInteractionSpot interactionSpot, String id) super(eclass, id)
+		this.interactionSpot = interactionSpot
+		eclass.addBehavior(this)
+	end
+	
+	
+	/** Get instance in element from owner element class. */
+	func Instance instance(BehaviorElement element)
+		return element.getInstanceAt(getInstanceIndex()) cast Instance
+	end
+	
+	
+	/** Create Behavior instance. */
+	func ECBehaviorInstance createInstance(BehaviorElement element)
+		return Instance.new(this, element)
+	end
+end

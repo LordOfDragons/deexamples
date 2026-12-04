@@ -110,7 +110,7 @@
 		<property key='showMessage.trigger'>boomCounter3</property>
 	</object>
 	<object id='f'>
-		<classname>CowardlyActor2</classname>
+		<classname>CowardlyActor</classname>
 		<position x='28' y='0' z='-20'/>
 	</object>
 	<object id='10'>
@@ -133,8 +133,8 @@
 		<property key='timer.timeout'>1</property>
 		<property key='timer.target'>boomCounterStart</property>
 		<property key='timer.fireOnTimeout'>0</property>
-		<property key='timer.fullReset'>1</property>
 		<property key='timer.trigger'>boomCounter3</property>
+		<property key='timer.fullReset'>1</property>
 	</object>
 	<object id='13'>
 		<classname>TriggerTimer</classname>
@@ -142,8 +142,8 @@
 		<property key='timer.timeout'>1</property>
 		<property key='timer.target'>boomCounter1</property>
 		<property key='timer.fireOnTimeout'>0</property>
-		<property key='timer.fullReset'>1</property>
 		<property key='timer.trigger'>boomCounter3</property>
+		<property key='timer.fullReset'>1</property>
 	</object>
 	<object id='14'>
 		<classname>TriggerTimer</classname>
@@ -151,8 +151,8 @@
 		<property key='timer.timeout'>1</property>
 		<property key='timer.target'>boomCounter2</property>
 		<property key='timer.fireOnTimeout'>0</property>
-		<property key='timer.fullReset'>1</property>
 		<property key='timer.trigger'>boomCounter3</property>
+		<property key='timer.fullReset'>1</property>
 	</object>
 	<object id='15'>
 		<classname>TriggerTimer</classname>
@@ -160,8 +160,8 @@
 		<property key='timer.timeout'>1</property>
 		<property key='timer.target'>boomCounter3</property>
 		<property key='timer.fireOnTimeout'>0</property>
-		<property key='timer.fullReset'>1</property>
 		<property key='timer.trigger'>boomCounter3</property>
+		<property key='timer.fullReset'>1</property>
 	</object>
 	<object id='16'>
 		<classname>TriggerShout</classname>
@@ -222,8 +222,8 @@
 		<classname>AnimatedElement</classname>
 		<position x='3.8' y='0' z='-3.5'/>
 		<property key='component.rig'>/content/models/animationTest/at2.derig</property>
-		<property key='animated.animator'>/content/models/animationTest/at2.deanimator</property>
 		<property key='component.skin'>/content/models/animationTest/at2.deskin</property>
+		<property key='animated.animator'>/content/models/animationTest/at2.deanimator</property>
 		<property key='component.model'>/content/models/animationTest/at2.demodel</property>
 		<property key='animated.playing'>1</property>
 		<property key='navigationSpace.blockerShape'>box:position,0,0.3,-0.05:extends,0.8,0.5,0.5</property>
@@ -279,8 +279,8 @@
 		<property key='conversation.addPlayer'></property>
 		<property key='conversation.topic'>showBindings</property>
 		<property key='conversation.topicGroup'>system</property>
-		<property key='conversation.directCamera'>0</property>
 		<property key='conversation.trigger'>convoShowBindingsStart</property>
+		<property key='conversation.directCamera'>0</property>
 		<property key='convoActor.id'>system</property>
 	</object>
 	<object id='25'>
@@ -852,13 +852,8 @@
 		<classname>StateMachineExample</classname>
 		<position x='9' y='0' z='-28'/>
 		<property key='trigger(red)'>@stateMachine.red</property>
-		<property key='navigationSpace.blockerShape'>box:position,0,0.3,-0.05:extends,1.3,0.5,1.3</property>
-		<property key='stateMachine.path'>/content/stateMachines/colorizer.desm</property>
 		<property key='trigger(green)'>@stateMachine.green</property>
 		<property key='trigger(blue)'>@stateMachine.blue</property>
-		<texture name='material'>
-			<skin>/content/materials/concrete/material.deskin</skin>
-		</texture>
 	</object>
 	<object id='5d'>
 		<classname>TriggerTouch</classname>
@@ -905,7 +900,7 @@
 	<object id='62'>
 		<classname>CustomColorExample</classname>
 		<position x='-4' y='0' z='-25'/>
-		<property key='navigationSpace.blockerShape'>box:position,0,0.3,-0.05:extends,1.3,0.5,1.3</property>
+		<property key='navigationBlocker.shape'>box:position,0,0.3,-0.05:extends,1.3,0.5,1.3</property>
 	</object>
 	<object id='63'>
 		<classname>InfoSign</classname>
@@ -918,8 +913,8 @@
 		<classname>CustomColorExample</classname>
 		<position x='-8.3' y='0' z='-25'/>
 		<property key='renderableCustomColor(color3).image'>/content/models/customColor/color3Masked.png</property>
+		<property key='navigationBlocker.shape'>box:position,0,0.3,-0.05:extends,1.3,0.5,1.3</property>
 		<property key='renderableCustomColor(color2).image'>/content/models/customColor/color2Masked.png</property>
-		<property key='navigationSpace.blockerShape'>box:position,0,0.3,-0.05:extends,1.3,0.5,1.3</property>
 		<property key='renderableCustomColor(color5).image'>/content/models/customColor/color5Masked.png</property>
 		<property key='renderableCustomColor(color4).image'>/content/models/customColor/color4Masked.png</property>
 	</object>
@@ -1122,8 +1117,8 @@
 	<object id='82'>
 		<classname>TriggerTimer</classname>
 		<position x='-26.5' y='6.5' z='-9.8'/>
-		<property key='timer.timeout'>3</property>
 		<property key='timer.pulse'>1</property>
+		<property key='timer.timeout'>3</property>
 		<property key='timer.target'>giroomBox</property>
 		<property key='timer.trigger'>@giroomMoveBox</property>
 	</object>
@@ -1169,8 +1164,8 @@
 		<classname>BaseLight</classname>
 		<position x='-28.7' y='0.8' z='-6.5'/>
 		<property key='light.intensity'>0.1</property>
-		<property key='light.range'>1.5</property>
 		<property key='light.halfIntensityDistance'>0.5</property>
+		<property key='light.range'>1.5</property>
 	</object>
 	<object id='8b'>
 		<classname>SimpleElementOnRail</classname>
@@ -1212,8 +1207,8 @@
 	<object id='8f'>
 		<classname>TriggerTimer</classname>
 		<position x='-25.2' y='2.4' z='-9'/>
-		<property key='timer.timeout'>3</property>
 		<property key='timer.pulse'>1</property>
+		<property key='timer.timeout'>3</property>
 		<property key='timer.target'>giroomWallPlate</property>
 		<property key='timer.trigger'>@giroomMoveWallPlate</property>
 	</object>
@@ -1230,8 +1225,8 @@
 		<classname>BaseLight</classname>
 		<position x='-23.5' y='0.7' z='-8.15'/>
 		<property key='light.intensity'>0.1</property>
-		<property key='light.range'>1.5</property>
 		<property key='light.halfIntensityDistance'>0.5</property>
+		<property key='light.range'>1.5</property>
 	</object>
 	<object id='95'>
 		<classname>EnvironmentMap</classname>
@@ -1250,8 +1245,8 @@
 		<classname>BaseSpeaker</classname>
 		<position x='-26.15' y='3.8' z='-9.8'/>
 		<property key='speaker.sound'>/content/sound/stoneBoxSlide.ogg</property>
-		<property key='speaker.volume'>1</property>
 		<property key='speaker.trigger'>@giroomBoxMoving</property>
+		<property key='speaker.volume'>1</property>
 		<property key='speaker.rollOff'>0.2</property>
 		<property key='speaker.range'>60</property>
 	</object>
@@ -1259,8 +1254,8 @@
 		<classname>AttachableBaseSpeaker</classname>
 		<position x='-25.2' y='1.5' z='-9'/>
 		<property key='speaker.sound'>/content/sound/stoneBoxSlide.ogg</property>
-		<property key='speaker.volume'>1</property>
 		<property key='speaker.trigger'>@giroomWallPlateMoving</property>
+		<property key='speaker.volume'>1</property>
 		<property key='speaker.rollOff'>0.2</property>
 		<property key='speaker.range'>60</property>
 		<attachTo>8b</attachTo>
@@ -1269,8 +1264,8 @@
 		<classname>BaseSpeaker</classname>
 		<position x='-25.2' y='1.5' z='-10'/>
 		<property key='speaker.sound'>/content/sound/clack.ogg</property>
-		<property key='speaker.trigger'>@giroomMoveWallPlate</property>
 		<property key='speaker.volume'>1</property>
+		<property key='speaker.trigger'>@giroomMoveWallPlate</property>
 		<property key='speaker.rollOff'>0.2</property>
 		<property key='speaker.looping'>0</property>
 	</object>
@@ -1278,19 +1273,19 @@
 		<classname>BaseSpeaker</classname>
 		<position x='-25.7' y='3.35' z='-9.8'/>
 		<property key='speaker.sound'>/content/sound/clack.ogg</property>
-		<property key='speaker.trigger'>@giroomMoveBox</property>
 		<property key='speaker.volume'>1</property>
+		<property key='speaker.trigger'>@giroomMoveBox</property>
 		<property key='speaker.rollOff'>0.2</property>
 		<property key='speaker.looping'>0</property>
 	</object>
 	<object id='7f'>
 		<classname>SimpleElementOnRail</classname>
 		<position x='-26.5' y='4' z='-9.8'/>
-		<property key='component.audioModel'>/content/models/box/box.demodel</property>
 		<property key='component.renderEnvMap'>1</property>
+		<property key='component.audioModel'>/content/models/box/box.demodel</property>
 		<property key='component.model'>/content/models/box/box.demodel</property>
-		<property key='component.rig'>/content/models/box/box.derig</property>
 		<property key='moveOnRail.velocity'>0.3</property>
+		<property key='component.rig'>/content/models/box/box.derig</property>
 		<property key='component.skin'>/content/materials/concrete/material.deskin</property>
 		<property key='moveOnRail.targetMoving'>giroomBoxMoving</property>
 		<property key='moveOnRail.trigger'>@giroomBox</property>
@@ -1322,8 +1317,8 @@
 		<classname>BaseSpeaker</classname>
 		<position x='0.2' y='1.15' z='-25.05'/>
 		<property key='speaker.sound'>/content/sound/computer.ogg</property>
-		<property key='speaker.volume'>0.25</property>
 		<property key='speaker.trigger'>@interactionSpotPlaying</property>
+		<property key='speaker.volume'>0.25</property>
 		<property key='speaker.rollOff'>0.5</property>
 		<property key='speaker.range'>15</property>
 	</object>
@@ -1333,8 +1328,8 @@
 		<property key='speaker.trigger'>@stateMachine.red|@stateMachine.green|@stateMachine.blue</property>
 		<property key='speaker.sound'>/content/sound/clack.ogg</property>
 		<property key='speaker.volume'>1</property>
-		<property key='speaker.rollOff'>0.5</property>
 		<property key='speaker.looping'>0</property>
+		<property key='speaker.rollOff'>0.5</property>
 		<property key='speaker.range'>15</property>
 	</object>
 	<object id='9f'>
@@ -1352,16 +1347,16 @@
 		<property key='speaker.trigger'>@castBeam</property>
 		<property key='speaker.sound'>/content/sound/beam.ogg</property>
 		<property key='speaker.volume'>1</property>
-		<property key='speaker.rollOff'>0.5</property>
 		<property key='speaker.looping'>0</property>
+		<property key='speaker.rollOff'>0.5</property>
 		<property key='speaker.range'>20</property>
 	</object>
 	<object id='a1'>
 		<classname>TriggerTimer</classname>
 		<position x='8.98' y='2.3' z='8.5'/>
 		<rotation x='0' y='90' z='0'/>
-		<property key='timer.pulse'>1</property>
 		<property key='timer.timeout'>0.25</property>
+		<property key='timer.pulse'>1</property>
 		<property key='timer.target'>castBeamParticle</property>
 		<property key='timer.trigger'>@castBeam</property>
 	</object>
@@ -1377,15 +1372,15 @@
 		<classname>BaseLight</classname>
 		<position x='-24.6' y='0.7' z='-5.95'/>
 		<property key='light.intensity'>0.05</property>
-		<property key='light.range'>1.5</property>
 		<property key='light.halfIntensityDistance'>0.5</property>
+		<property key='light.range'>1.5</property>
 	</object>
 	<object id='a4'>
 		<classname>BaseLight</classname>
 		<position x='-26.55' y='0.7' z='-7.45'/>
 		<property key='light.intensity'>0.05</property>
-		<property key='light.range'>1.5</property>
 		<property key='light.halfIntensityDistance'>0.5</property>
+		<property key='light.range'>1.5</property>
 	</object>
 	<object id='a5'>
 		<classname>SimpleElement</classname>
@@ -1443,21 +1438,12 @@
 			<skin>/content/materials/signs/hiddenelement.deskin</skin>
 		</texture>
 	</object>
-	<object id='ab'>
-		<classname>ExtendedCustomColor</classname>
-		<position x='-10.5' y='0' z='-25'/>
-		<property key='renderableCustomColor(color3).image'>/content/models/customColor/color3Masked.png</property>
-		<property key='renderableCustomColor(color2).image'>/content/models/customColor/color2Masked.png</property>
-		<property key='navigationBlocker.shape'>box:position,0,0.3,-0.05:extends,1.3,0.5,1.3</property>
-		<property key='renderableCustomColor(color5).image'>/content/models/customColor/color5Masked.png</property>
-		<property key='renderableCustomColor(color4).image'>/content/models/customColor/color4Masked.png</property>
-	</object>
 	<object id='ac'>
 		<classname>ExtendedCustomColor2</classname>
-		<position x='-13' y='0' z='-25'/>
+		<position x='-10.5' y='0' z='-25'/>
 		<property key='renderableCustomColor(color3).image'>/content/models/customColor/color3Masked.png</property>
-		<property key='renderableCustomColor(color2).image'>/content/models/customColor/color2Masked.png</property>
 		<property key='navigationBlocker.shape'>box:position,0,0.3,-0.05:extends,1.3,0.5,1.3</property>
+		<property key='renderableCustomColor(color2).image'>/content/models/customColor/color2Masked.png</property>
 		<property key='renderableCustomColor(color5).image'>/content/models/customColor/color5Masked.png</property>
 		<property key='renderableCustomColor(color4).image'>/content/models/customColor/color4Masked.png</property>
 	</object>

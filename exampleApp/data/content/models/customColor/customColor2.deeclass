@@ -30,9 +30,9 @@
 	provide state machine support.
 	-->
 	<behavior type='ECBehaviorComponent'>
-		<string name='.model'>/content/models/box/box.demodel</string>
-		<string name='.rig'>/content/models/box/box.derig</string>
-		<string name='.skin'>customColor.deskin</string>
+		<string name='.model'>../box/box.demodel</string>
+		<string name='.rig'>../box/box.derig</string>
+		<string name='.skin'>./customColor.deskin</string>
 	</behavior>
 	
 	<behavior type='ECBehaviorCollider'/>
@@ -57,7 +57,7 @@
 		mode state machine events, transitions and actions are logged to the console.
 		This makes it easier to see where something goes wrong.
 		-->
-		<!-- <string name='.debug'>ExtendedCustomColor2-SM-Debug</string> -->
+		<!-- <string name='.debug'>SM-CustomColor</string> -->
 	</behavior>
 	
 	<!--
@@ -128,7 +128,7 @@
 	
 	<behavior type='ECBehaviorInteraction'/>
 	
-	<behavior type='BehaviorChooseColors'>
+	<behavior type='ECBChooseColors'>
 		<vector name='.interactionSpot.position' x='0' y='0' z='3'/>
 		<vector name='.interactionSpot.lookAt' x='0.5' y='1' z='1'/>
 	</behavior>

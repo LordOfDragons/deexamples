@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='ISO-8859-1'?>
-<elementClass name='CowardlyActor2' class='Actor'>
+<elementClass name='CowardlyActor' class='Actor'>
 	<!--
 	Define element class similar to CowardlyActorClass but using XML.
 	
@@ -50,11 +50,11 @@
 	<!--
 	The same behavior tree file is used for both the script element class
 	(CowardlyActor) and the XML element class (this one here). In this case here
-	the custom behavior tree actions are provided by a custom behavior "BehaviorAICoward".
+	the custom behavior tree actions are provided by a custom behavior "ECBAICoward".
 	By adding the behavior to this class we can use the actions and conditions in
 	the behavior tree. This is the recommended way of handling custom actions
 	-->
-	<behavior type='BehaviorAICoward'/>
+	<behavior type='ECBAICoward'/>
 	
 	<!--
 	Add foot step configurations. The ECBehaviorFootSteps behavior stores a list of

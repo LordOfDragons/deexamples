@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='ISO-8859-1'?>
+<elementClass name='StateMachineExample' class='GenericBehaviorElement'>
+	<!--
+	State machine example element class.
+	
+	This element class uses ECBehaviorStateMachine to do the logic using a state machine
+	file (*.desm). This works similar to behavior trees. The ECBehaviorStateMachine
+	loads the state machine and creates an SMContext allowing events to be send to the
+	state machine immediately.
+	
+	See https://t.co/gN5xrSHnNP for an example video of this class in action.
+	-->
+	
+	<!--
+	Add component behavior.
+	-->
+	<behavior type='ECBehaviorComponent'>
+		<string name='.model'>../suzanne/suzanne.demodel</string>
+		<string name='.skin'>/content/materials/concrete/material.deskin</string>
+		<string name='.rig'>../suzanne/suzanne.derig</string>
+		<boolean name='.enableGI'>false</boolean>
+	</behavior>
+	
+	<!--
+	Add dynamic skin behavior. This is used to change the assigned skin.
+	-->
+	<behavior type='ECBehaviorDynamicSkin'/>
+	
+	<!--
+	Add collider and navigation blocker behavior.
+	-->
+	<behavior type='ECBehaviorCollider'/>
+	<behavior type='ECBehaviorNavigationBlocker'>
+		<string name='.shape'>box:position,0,0.3,-0.05:extends,1.3,0.5,1.3</string>
+	</behavior>
+	
+	<!--
+	Add state machine behavior. All behaviors added afterwards will make themselves
+	available to the state machine.
+	-->
+	<behavior type='ECBehaviorStateMachine'>
+		<string name='.path'>./colorizer.desm</string>
+	</behavior>
+	
+	<!--
+	Add custom color behavior affecting the dynamic skin. For this example the state machine
+	changes the color of this behavior. The renderable then updates the color of the renderable
+	named "tint" with the color of the behavior.
+	-->
+	<behavior type='ECBehaviorCustomColor'>
+		<color name='.color' r='1' g='1' b='1'/>
+	</behavior>
+	
+	<behavior type='ECBehaviorRenderableCustomColor'>
+		<string name='.renderable'>tint</string>
+	</behavior>
+	
+	<!--
+	Add red, blue and green trigger behavior. They send events of the form
+	"trigger(<id>).true" to the state machine.
+	-->
+	<behavior type='ECBehaviorTriggered' id='red'/>
+	<behavior type='ECBehaviorTriggered' id='green'/>
+	<behavior type='ECBehaviorTriggered' id='blue'/>
+</elementClass>
