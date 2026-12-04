@@ -256,16 +256,6 @@ class GAGame extends DefaultGABehavior implements BaseGameApp.DefaultBindingUpda
 		var BaseGameApp app = BaseGameApp.getApp()
 		var ElementClassList eclist = app.getElementClassList()
 		eclist.add(ListenerFactoryExampleClass.new())
-		
-		// Add XML element classes by recursively scanning directory for *.deeclass files.
-		// These require scripted element classes as parent classes. Using *.deeclass
-		// files you can easily add content with needing to write scripted classes.
-		app.getLoaders().getElementClass().addXmlElementClasses(eclist, "/content/models", true)
-		
-		// You will see also the directories /content/materials and /content/skies.
-		// These two directories are only automatically scanned by the IGDE Editor.
-		// For games you do not have to specify them anywhere as they are loaded
-		// by the individual element classes
 	end
 	
 	/**

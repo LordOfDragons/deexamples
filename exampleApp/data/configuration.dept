@@ -60,6 +60,18 @@
 	-->
 	<boolean path='defaultEnableGI'>true</boolean>
 	
+	
+	<!--
+	List of directories to load XML element classes from.
+	
+	Used by BaseGameApp.createAndAddXmlElementClasses() to load XML element classes (.deeclass).
+	Using XML element classes is faster than creating element classes using script code manually.
+	-->
+	<list path='xmlElementClassDirectories'>
+		<string>/content/models</string>
+	</list>
+	
+	
 	<!--
 	Set the application state machine to load. This parameter is used by GABehaviorStateMachine.
 	-->
