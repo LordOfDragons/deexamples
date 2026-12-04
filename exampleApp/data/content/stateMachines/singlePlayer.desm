@@ -182,10 +182,6 @@
 			<action name='app.set'>
 				<parameter name='inputProcessor'>bindings</parameter>
 			</action>
-			
-			<action name='windowGameWorld.update'>
-				<parameter name='runEvent'>game.match.start</parameter>
-			</action>
 		</transition>
 		
 		<!--
